@@ -89,6 +89,9 @@ export default function SettingsScreen() {
     return (
         <View style={styles.container}>
             <View style={styles.card}>
+
+            </View>
+            <View style={styles.card}>
                 <Text style={styles.title}>Расписание по умолчанию</Text>
                 <Text style={styles.subtitle}>
                     Будет автоматически открываться на главном экране

@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { getUserData, UserData } from '@/helpers/userDataStorage';
 import ScheduleView from '@/components/ScheduleView/ScheduleView';
 import { useRouter, useFocusEffect } from 'expo-router';
+import { styles } from "@/styles/common";
 
 export default function HomeScreen() {
     const [saved, setSaved] = useState<UserData>({ type: null, id: null, name: null });
@@ -68,77 +69,3 @@ export default function HomeScreen() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#F3F4F6',
-    },
-    center: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 16,
-    },
-    statusText: {
-        marginTop: 12,
-        fontSize: 15,
-        color: '#6B7280',
-    },
-    emptyContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 16,
-    },
-    card: {
-        backgroundColor: '#FFFFFF',
-        borderRadius: 20,
-        padding: 20,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 10,
-        elevation: 3,
-    },
-    title: {
-        fontSize: 20,
-        fontWeight: '700',
-        color: '#111827',
-        marginBottom: 6,
-    },
-    subtitle: {
-        fontSize: 14,
-        color: '#6B7280',
-        lineHeight: 20,
-        marginBottom: 20,
-    },
-    buttonsContainer: {
-        gap: 10,
-    },
-    btn: {
-        backgroundColor: '#3B82F6',
-        borderRadius: 12,
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 16,
-    },
-    btnPressed: {
-        backgroundColor: '#2563EB',
-    },
-    btnText: {
-        color: '#FFFFFF',
-        fontSize: 15,
-        fontWeight: '600',
-    },
-    secondaryBtn: {
-        backgroundColor: '#EFF6FF',
-    },
-    secondaryBtnPressed: {
-        backgroundColor: '#DBEAFE',
-    },
-    secondaryBtnText: {
-        color: '#2563EB',
-        fontSize: 15,
-        fontWeight: '600',
-    },
-});
