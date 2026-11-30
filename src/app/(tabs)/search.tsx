@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
-import { Image } from 'expo-image';
-import { getRawScheduleData } from '@/services/scheduleService';
-import { parseGroups } from '@/utils/parseGroups';
-import { parseTeachers } from '@/utils/parseTeachers';
+import {useEffect, useState} from 'react';
+import {ActivityIndicator, Alert, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Picker} from '@react-native-picker/picker';
+import {Image} from 'expo-image';
+import {getRawScheduleData} from '@/services/scheduleService';
+import {parseGroups} from '@/utils/parseGroups';
+import {parseTeachers} from '@/utils/parseTeachers';
 import ScheduleView from '@/components/ScheduleView/ScheduleView';
 import {SEARCH_CONFIG, SEARCH_TYPES, SearchType} from "@/constants/config";
-
+import {common} from "@/styles/common";
+import ErrorCard from "@/components/ErrorCard";
+import LoadingCard from "@/components/LoadingCard";
+import PickerCard from "@/components/PickerCard";
 
 
 export default function SearchScreen() {
@@ -63,7 +66,7 @@ export default function SearchScreen() {
         const activeItemName = activeItem?.name || activeItem?.fio;
 
         return (
-            <View style={styles.scheduleWrapper}>
+            <View style={common.container}>
                 <View style={styles.topBar}>
                     <View>
                         <Text style={styles.topBarLabel}>{config.selectedLabel}</Text>
@@ -71,13 +74,13 @@ export default function SearchScreen() {
                     </View>
                     <Pressable
                         onPress={() => setActiveDataId(null)}
-                        style={({ pressed }) => [styles.backBtn, pressed && styles.backBtnPressed]}
+                        style={({pressed}) => [styles.backBtn, pressed && styles.backBtnPressed]}
                     >
                         <Text style={styles.backBtnText}>Изменить</Text>
                     </Pressable>
                 </View>
 
-                <ScheduleView endpoint={`/${searchType}/${activeDataId}`} />
+                <ScheduleView endpoint={`/${searchType}/${activeDataId}`}/>
             </View>
         );
     }
@@ -85,11 +88,11 @@ export default function SearchScreen() {
     const isDisabled = selectedData === null;
 
     return (
-        <View style={styles.container}>
+        <View style={common.container}>
             {/* Плашка выбора типа расписания */}
-            <View style={styles.card}>
+            <View style={common.card}>
                 <Text style={styles.title}>Расписание чего вы хотите посмотреть?</Text>
-                <View style={styles.chipsRow}>
+                <View style={common.chipsRow}>
                     {SEARCH_TYPES.map((type) => {
                         const isSelected = searchType === type;
                         return (
@@ -101,9 +104,9 @@ export default function SearchScreen() {
                                     setData(null);
                                     setSelectedData(null);
                                 }}
-                                style={[styles.chip, isSelected && styles.chipActive]}
+                                style={[common.chip, isSelected && common.chipActive]}
                             >
-                                <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>
+                                <Text style={[common.chipText, isSelected && common.chipTextActive]}>
                                     {SEARCH_CONFIG[type].label}
                                 </Text>
                             </Pressable>
@@ -114,73 +117,36 @@ export default function SearchScreen() {
 
             {/* Блок выбора сущности (показывается после выбора категории) */}
             {config && (
-                <View style={styles.card}>
-                    <Text style={styles.cardTitle}>{config.title}</Text>
-                    <Text style={styles.subtitle}>Выберите {config.accusative} из списка</Text>
+                <View style={common.card}>
+                    <Text style={common.cardTitle}>{config.title}</Text>
+                    <Text style={common.subtitle}>Выберите {config.accusative} из списка</Text>
 
                     {loading ? (
-                        <View style={styles.inlineCenter}>
-                            <ActivityIndicator size="large" color="#3B82F6" />
-                            <Text style={styles.statusText}>Загрузка {config.plural}...</Text>
-                        </View>
+                        <LoadingCard config={config}/>
                     ) : error ? (
-                        <View style={styles.errorCard}>
-                            <Image
-                                source={require('../../assets/Bug.ico')}
-                                style={styles.icon}
-                                contentFit="contain"
-                            />
-                            <Text style={styles.errorTitle}>Не удалось загрузить</Text>
-                            <Text style={styles.errorText}>{error}</Text>
-
-                            <Pressable
-                                onPress={() => setRetryCount((prev) => prev + 1)}
-                                style={({ pressed }) => [styles.retryBtn, pressed && styles.retryBtnPressed]}
-                            >
-                                <Text style={styles.retryBtnText}>Повторить</Text>
-                            </Pressable>
-                        </View>
+                        <ErrorCard error={error} setRetryCount={setRetryCount}/>
                     ) : data && data.length > 0 ? (
                         <>
-                            <View style={styles.pickerWrapper}>
-                                <Picker
-                                    selectedValue={selectedData}
-                                    onValueChange={(value) => setSelectedData(value)}
-                                    style={styles.picker}
-                                    dropdownIconColor="#3B82F6"
-                                >
-                                    <Picker.Item
-                                        label={`— Выберите ${config.accusative} —`}
-                                        value={null}
-                                        color="#9CA3AF"
-                                    />
-                                    {data.map((item) => (
-                                        <Picker.Item
-                                            label={item?.name || item?.fio}
-                                            value={item.id}
-                                            key={item.id}
-                                            color="#111827"
-                                        />
-                                    ))}
-                                </Picker>
-                            </View>
+                            <PickerCard selectedId={selectedData} setSelectedId={setSelectedData} config={config}
+                                        data={data}/>
 
                             <Pressable
                                 disabled={isDisabled}
                                 onPress={handleOpenSchedule}
-                                style={({ pressed }) => [
-                                    styles.btn,
-                                    isDisabled && styles.btnDisabled,
-                                    pressed && !isDisabled && styles.btnPressed,
+                                style={({pressed}) => [
+                                    common.btn,
+                                    styles.margin_16,
+                                    isDisabled && common.btnDisabled,
+                                    pressed && !isDisabled && common.btnPressed,
                                 ]}
                             >
-                                <Text style={[styles.btnText, isDisabled && styles.btnTextDisabled]}>
+                                <Text style={[common.btnText, isDisabled && common.btnTextDisabled]}>
                                     Посмотреть расписание
                                 </Text>
                             </Pressable>
                         </>
                     ) : (
-                        <Text style={styles.errorText}>Список {config.plural} пуст</Text>
+                        <Text style={common.errorText}>Список {config.plural} пуст</Text>
                     )}
                 </View>
             )}
@@ -189,5 +155,46 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-
+    topBar: {
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderBottomWidth: 1,
+        borderBottomColor: '#E5E7EB',
+    },
+    topBarLabel: {
+        fontSize: 12,
+        color: '#6B7280',
+    },
+    topBarTitle: {
+        fontSize: 17,
+        fontWeight: '700',
+        color: '#111827',
+    },
+    backBtn: {
+        backgroundColor: '#EFF6FF',
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 10,
+    },
+    backBtnPressed: {
+        backgroundColor: '#DBEAFE',
+    },
+    backBtnText: {
+        color: '#2563EB',
+        fontSize: 14,
+        fontWeight: '600',
+    },
+    title: {
+        fontSize: 18,
+        fontWeight: '700',
+        color: '#111827',
+        marginBottom: 14,
+    },
+    margin_16: {
+        marginTop: 16,
+    },
 });

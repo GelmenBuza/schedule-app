@@ -1,12 +1,12 @@
 import {parseGroups} from "@/utils/parseGroups";
 import {parseTeachers} from "@/utils/parseTeachers";
 
-interface SearchConfigItem {
+export interface SearchConfigItem {
     label: string;
     selectedLabel: string;
     title: string;
-    accusative: string; // кого/что (выберите ...)
-    plural: string;     // кого/чего (загрузка / список ...)
+    accusative: string;
+    plural: string;
     parser: (data: any) => any[];
 }
 

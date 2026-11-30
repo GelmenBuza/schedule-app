@@ -6,7 +6,7 @@ const THEME_KEY = 'theme';
 
 export interface UserData {
     type: string | null;
-    id: number | null;
+    id: string | number | null;
     name: string | null;
 }
 
