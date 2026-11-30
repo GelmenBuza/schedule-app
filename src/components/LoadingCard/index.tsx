@@ -1,8 +1,14 @@
 import {ActivityIndicator, View, StyleSheet, Text} from "react-native";
 import {SearchConfigItem} from "@/constants/config";
+import {ThemeColors} from "@/constants/theme";
+import {useTheme} from "@/context/ThemeContext";
+import {useMemo} from "react";
 
 
 export default function LoadingCard({config, text}: { config?: SearchConfigItem, text?: string }) {
+    const {colors} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
+
     return (
 
         <View style={styles.inlineCenter}>
@@ -13,7 +19,7 @@ export default function LoadingCard({config, text}: { config?: SearchConfigItem,
     )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     inlineCenter: {
         alignItems: 'center',
         paddingVertical: 20,
@@ -21,6 +27,6 @@ const styles = StyleSheet.create({
     statusText: {
         marginTop: 12,
         fontSize: 15,
-        color: '#6B7280',
+        color: colors.text,
     },
 })

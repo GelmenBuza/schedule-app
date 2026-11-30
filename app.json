@@ -2,13 +2,13 @@
   "expo": {
     "name": "Расписание",
     "slug": "schedule-app",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/schedule.png",
     "scheme": "scheduleapp",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "android": {
-      "versionCode": 2,
+      "versionCode": 3,
       "package": "ru.college.schedule",
       "adaptiveIcon": {
         "backgroundColor": "#316bff",
@@ -31,7 +31,20 @@
           "imageWidth": 76
         }
       ],
-      "expo-image"
+      "expo-image",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "buildArchs": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ]
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

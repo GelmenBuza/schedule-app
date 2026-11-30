@@ -1,11 +1,12 @@
-import {useEffect, useState} from 'react';
-import {ActivityIndicator, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {useEffect, useMemo, useState} from 'react';
+import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import {getRawScheduleData} from '@/services/scheduleService';
 import {DaySchedule, parseLessons} from '@/utils/parseLessons';
 import LessonCard from '@/components/LesionCard/LessonCard';
 import LoadingCard from "@/components/LoadingCard";
 import ErrorCard from "@/components/ErrorCard";
-import {common} from "@/styles/common";
+import {ThemeColors} from "@/constants/theme";
+import {useTheme} from "@/context/ThemeContext";
 
 interface ScheduleViewProps {
     endpoint: string;
@@ -16,6 +17,9 @@ export default function ScheduleView({endpoint}: ScheduleViewProps) {
     const [error, setError] = useState<string | null>(null);
     const [lessons, setLessons] = useState<DaySchedule[]>([]);
     const [retryCount, setRetryCount] = useState<number>(0);
+
+    const {colors, common} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
 
     useEffect(() => {
         setLoading(true);
@@ -64,7 +68,7 @@ export default function ScheduleView({endpoint}: ScheduleViewProps) {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     content: {
         padding: 16,
         paddingBottom: 32,
@@ -83,11 +87,11 @@ const styles = StyleSheet.create({
     weekdayText: {
         fontSize: 20,
         fontWeight: '700',
-        color: '#111827',
+        color: colors.scheduleWeekDayText,
     },
     dateText: {
         fontSize: 14,
         fontWeight: '500',
-        color: '#6B7280',
+        color: colors.scheduleWeekDateText,
     },
 });

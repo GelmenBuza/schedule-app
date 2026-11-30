@@ -1,16 +1,13 @@
-import {useEffect, useState} from 'react';
-import {ActivityIndicator, Alert, Pressable, StyleSheet, Text, View} from 'react-native';
-import {Picker} from '@react-native-picker/picker';
-import {Image} from 'expo-image';
+import {useEffect, useMemo, useState} from 'react';
+import {Alert, Pressable, StyleSheet, Text, View} from 'react-native';
 import {getRawScheduleData} from '@/services/scheduleService';
-import {parseGroups} from '@/utils/parseGroups';
-import {parseTeachers} from '@/utils/parseTeachers';
 import ScheduleView from '@/components/ScheduleView/ScheduleView';
 import {SEARCH_CONFIG, SEARCH_TYPES, SearchType} from "@/constants/config";
-import {common} from "@/styles/common";
 import ErrorCard from "@/components/ErrorCard";
 import LoadingCard from "@/components/LoadingCard";
 import PickerCard from "@/components/PickerCard";
+import {useTheme} from "@/context/ThemeContext";
+import {ThemeColors} from "@/constants/theme";
 
 
 export default function SearchScreen() {
@@ -25,6 +22,9 @@ export default function SearchScreen() {
     const [activeDataId, setActiveDataId] = useState<string | null>(null);
 
     const config = searchType ? SEARCH_CONFIG[searchType] : null;
+
+    const {colors, common} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
 
     useEffect(() => {
         if (!searchType) return;
@@ -154,44 +154,44 @@ export default function SearchScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     topBar: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.backgroundElement,
         paddingHorizontal: 16,
         paddingVertical: 12,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         borderBottomWidth: 1,
-        borderBottomColor: '#E5E7EB',
+        borderBottomColor: colors.borderColor,
     },
     topBarLabel: {
         fontSize: 12,
-        color: '#6B7280',
+        color: colors.text,
     },
     topBarTitle: {
         fontSize: 17,
         fontWeight: '700',
-        color: '#111827',
+        color: colors.title,
     },
     backBtn: {
-        backgroundColor: '#EFF6FF',
+        backgroundColor: colors.btnSecondary,
         paddingHorizontal: 14,
         paddingVertical: 8,
         borderRadius: 10,
     },
     backBtnPressed: {
-        backgroundColor: '#DBEAFE',
+        backgroundColor: colors.btnSecondaryPressed,
     },
     backBtnText: {
-        color: '#2563EB',
+        color: colors.btnSecondaryColor,
         fontSize: 14,
         fontWeight: '600',
     },
     title: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#111827',
+        color: colors.title,
         marginBottom: 14,
     },
     margin_16: {

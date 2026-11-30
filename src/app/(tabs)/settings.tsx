@@ -1,13 +1,13 @@
-import {ActivityIndicator, Pressable, StyleSheet, Text, View} from 'react-native';
-import {useEffect, useState} from 'react';
-import {Picker} from '@react-native-picker/picker';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {useEffect, useMemo, useState} from 'react';
 import {getUserData, updateUserData, UserData} from '@/helpers/userDataStorage';
 import {getRawScheduleData} from '@/services/scheduleService';
 import {SEARCH_CONFIG, SEARCH_TYPES, SearchType} from '@/constants/config';
 import LoadingCard from "@/components/LoadingCard";
 import ErrorCard from "@/components/ErrorCard";
-import {common} from "@/styles/common";
 import PickerCard from "@/components/PickerCard";
+import {ThemeColors} from "@/constants/theme";
+import {useTheme} from "@/context/ThemeContext";
 
 export default function SettingsScreen() {
     const [isEditing, setIsEditing] = useState(false);
@@ -23,6 +23,9 @@ export default function SettingsScreen() {
 
     const config = selectedType ? SEARCH_CONFIG[selectedType] : null;
     const savedConfig = saved.type ? SEARCH_CONFIG[saved.type as SearchType] : null;
+
+    const {colors, common} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
 
     useEffect(() => {
         const loadData = async () => {
@@ -207,28 +210,28 @@ export default function SettingsScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     savedBox: {
-        backgroundColor: '#F9FAFB',
+        backgroundColor: colors.savedBackground,
         borderWidth: 1,
-        borderColor: '#E5E7EB',
+        borderColor: colors.borderColor,
         borderRadius: 12,
         padding: 14,
         marginBottom: 16,
     },
     savedLabel: {
         fontSize: 12,
-        color: '#6B7280',
+        color: colors.text,
         marginBottom: 2,
     },
     savedValue: {
         fontSize: 17,
         fontWeight: '700',
-        color: '#111827',
+        color: colors.title,
     },
     emptyText: {
         fontSize: 15,
-        color: '#9CA3AF',
+        color: colors.emptyText,
     },
     margin_16: {
         marginBottom: 16,
@@ -242,22 +245,22 @@ const styles = StyleSheet.create({
     },
     cancelBtn: {
         flex: 1,
-        backgroundColor: '#F3F4F6',
+        backgroundColor: colors.cancelBtnBackground,
         borderWidth: 1,
-        borderColor: '#E5E7EB',
+        borderColor: colors.borderColor,
     },
     cancelBtnPressed: {
-        backgroundColor: '#E5E7EB',
+        backgroundColor: colors.cancelBtnBackgroundPressed,
     },
     cancelBtnText: {
-        color: '#374151',
+        color: colors.cancelBtnColor,
         fontSize: 16,
         fontWeight: '600',
     },
     footer: {
         textAlign: 'center',
         fontSize: 13,
-        color: '#9CA3AF',
+        color: colors.footerText,
         paddingBottom: 4,
     },
 });

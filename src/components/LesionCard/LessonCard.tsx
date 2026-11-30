@@ -1,8 +1,14 @@
 import {ParsedLessons} from "@/utils/parseLessons";
 import {View, Text, StyleSheet} from "react-native";
+import {ThemeColors} from "@/constants/theme";
+import {useTheme} from "@/context/ThemeContext";
+import {useMemo} from "react";
 
 
 export default function LessonCard({lesson}: { lesson: ParsedLessons }) {
+
+    const {colors} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
 
     return (
         <View style={styles.container}>
@@ -44,13 +50,13 @@ export default function LessonCard({lesson}: { lesson: ParsedLessons }) {
     )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     container: {
         flexDirection: 'row',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.backgroundElement,
         borderRadius: 16,
         padding: 14,
-        shadowColor: '#000',
+        shadowColor: colors.shadowColor,
         shadowOffset: {width: 0, height: 2},
         shadowOpacity: 0.06,
         shadowRadius: 8,
@@ -64,17 +70,17 @@ const styles = StyleSheet.create({
     startTime: {
         fontSize: 15,
         fontWeight: '700',
-        color: '#111827',
+        color: colors.title,
     },
     endTime: {
         fontSize: 13,
         fontWeight: '500',
-        color: '#9CA3AF',
+        color: colors.emptyText,
         marginTop: 2,
     },
     divider: {
         width: 3,
-        backgroundColor: '#3B82F6',
+        backgroundColor: colors.divider,
         borderRadius: 2,
         marginHorizontal: 12,
     },
@@ -86,7 +92,7 @@ const styles = StyleSheet.create({
     subject: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#1F2937',
+        color: colors.subjectColor,
         lineHeight: 21,
     },
     teachersContainer: {
@@ -94,14 +100,14 @@ const styles = StyleSheet.create({
     },
     teacherText: {
         fontSize: 13,
-        color: '#6B7280',
+        color: colors.text,
     },
     footer: {
         flexDirection: 'row',
         marginTop: 2,
     },
     badge: {
-        backgroundColor: '#EFF6FF',
+        backgroundColor: colors.badgeBackground,
         paddingHorizontal: 10,
         paddingVertical: 4,
         borderRadius: 8,
@@ -109,12 +115,12 @@ const styles = StyleSheet.create({
     badgeText: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#2563EB',
+        color: colors.badgeText,
     },
     asyncBadge: {
-        backgroundColor: '#FEF3C7',
+        backgroundColor: colors.badgeBackgroundAsync,
     },
     asyncBadgeText: {
-        color: '#D97706',
+        color: colors.badgeTextAsync,
     },
 });

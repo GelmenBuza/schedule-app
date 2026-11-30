@@ -1,16 +1,20 @@
-import {ActivityIndicator, Pressable, StyleSheet, Text, View} from 'react-native';
-import {useCallback, useState} from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {useCallback, useMemo, useState} from 'react';
 import {getUserData, UserData} from '@/helpers/userDataStorage';
 import ScheduleView from '@/components/ScheduleView/ScheduleView';
 import {useRouter, useFocusEffect} from 'expo-router';
-import {common} from "@/styles/common";
-import {Colors} from "@/constants/theme";
+import {ThemeColors} from "@/constants/theme";
 import LoadingCard from "@/components/LoadingCard";
+import {useTheme} from "@/context/ThemeContext";
 
 export default function HomeScreen() {
     const [saved, setSaved] = useState<UserData>({type: null, id: null, name: null});
     const [loading, setLoading] = useState(true);
     const router = useRouter();
+    const {colors, common} = useTheme()
+
+    const styles = useMemo(() => createStyles(colors), [colors])
+
 
     useFocusEffect(
         useCallback(() => {
@@ -69,7 +73,7 @@ export default function HomeScreen() {
     );
 }
 
-export const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     emptyContainer: {
         flex: 1,
         justifyContent: 'center',
@@ -79,13 +83,13 @@ export const styles = StyleSheet.create({
         gap: 10,
     },
     secondaryBtn: {
-        backgroundColor: Colors.light.btnSecondary,
+        backgroundColor: colors.btnSecondary,
     },
     secondaryBtnPressed: {
-        backgroundColor: Colors.light.btnSecondaryPressed,
+        backgroundColor: colors.btnSecondaryPressed,
     },
     secondaryBtnText: {
-        color: Colors.light.btnSecondaryColor,
+        color: colors.btnSecondaryColor,
         fontSize: 15,
         fontWeight: '600',
     },

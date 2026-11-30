@@ -1,11 +1,22 @@
 import {Tabs} from 'expo-router';
 import Svg, {Path, Polyline, Circle, Line} from 'react-native-svg';
 import {SafeAreaView} from "react-native-safe-area-context";
+import {useTheme} from "@/context/ThemeContext";
 
 export default function TabLayout() {
+    const {colors} = useTheme();
+
     return (
-        <SafeAreaView style={{flex: 1, backgroundColor: '#F3F4F6'}} edges={['top']}>
-            <Tabs screenOptions={{headerShown: false}}>
+        <SafeAreaView style={{flex: 1, backgroundColor: colors.background}} edges={['top']}>
+            <Tabs screenOptions={{
+                headerShown: false,
+                tabBarStyle: {
+                    backgroundColor: colors.backgroundElement,
+                    borderTopColor: colors.borderColor,
+                },
+                tabBarActiveTintColor: colors.chipTextActive,
+                tabBarInactiveTintColor: colors.text
+            }}>
                 <Tabs.Screen
                     name="index"
                     options={{

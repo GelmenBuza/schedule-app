@@ -1,7 +1,9 @@
 import {View, StyleSheet} from "react-native";
 import {Picker} from "@react-native-picker/picker";
-import {Dispatch, SetStateAction} from "react";
+import {Dispatch, SetStateAction, useMemo} from "react";
 import {SearchConfigItem} from "@/constants/config";
+import {ThemeColors} from "@/constants/theme";
+import {useTheme} from "@/context/ThemeContext";
 
 export default function PickerCard({selectedId, setSelectedId, config, data}: {
     selectedId: string | number | null,
@@ -9,6 +11,9 @@ export default function PickerCard({selectedId, setSelectedId, config, data}: {
     config: SearchConfigItem,
     data: any[],
 }) {
+
+    const {colors} = useTheme()
+    const styles = useMemo(() => createStyles(colors), [colors])
 
     return (
         <View style={styles.pickerWrapper}>
@@ -36,17 +41,17 @@ export default function PickerCard({selectedId, setSelectedId, config, data}: {
     )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
     pickerWrapper: {
-        backgroundColor: '#F9FAFB',
+        backgroundColor: colors.pickerBackground,
         borderWidth: 1,
-        borderColor: '#E5E7EB',
+        borderColor: colors.pickerBorder,
         borderRadius: 12,
         overflow: 'hidden',
     },
     picker: {
         width: '100%',
-        color: '#111827',
+        color: colors.pickerText,
     },
 
 })
